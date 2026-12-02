@@ -11,6 +11,14 @@
   ) }}
 {{ end }}
 
+{{/* Contributing page, built from CONTRIBUTING.md. */}}
+{{ $.AddPage (dict
+  "path" "contributing"
+  "title" "Contributing"
+  "params" (dict "description" "How to add an extension to the organization.")
+  "content" (dict "mediaType" "text/markdown" "value" (os.ReadFile "CONTRIBUTING.md" | replaceRE `\A# [^\n]*\n+` ""))
+) }}
+
 {{/* Man pages, pre-rendered to HTML by pandoc. */}}
 {{ $.AddPage (dict "path" "man" "kind" "section" "title" "Manual pages") }}
 {{ if not (os.FileExists ".man") }}
