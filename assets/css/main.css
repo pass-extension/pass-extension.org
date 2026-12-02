@@ -39,7 +39,7 @@
   box-shadow: none;
 }
 
-nav { display: flex; flex-wrap: wrap; gap: 5px 15px; }
+nav { display: flex; flex-wrap: wrap; gap: 5px 8px; color: #f2f2f2; }
 nav a { color: #f2f2f2; font-weight: 700; }
 
 /* Man page option descriptions: upstream italic is hard to read at length */
@@ -73,3 +73,6 @@ table {
   display: block;
   overflow-x: auto;
 }
+
+/* Footer: description on the left, links on the right */
+footer.inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; }
