@@ -39,8 +39,8 @@
       <h2 id="project_tagline">{{ or .Params.description site.Params.tagline }}</h2>
       <nav>
         <a href="{{ site.Home.RelPermalink }}">home</a>
-        {{ range site.Params.extensions }}<a href="{{ relURL .slug }}/">{{ .slug }}</a>{{ end }}
-        <a href="{{ relURL "man" }}/">man</a>
+        {{ range site.Params.extensions }}<span aria-hidden="true">&middot;</span><a href="{{ relURL .slug }}/">{{ .slug }}</a>{{ end }}
+        <span aria-hidden="true">&middot;</span><a href="{{ relURL "man" }}/">man</a>
       </nav>
     </header>
   </div>

@@ -21,8 +21,7 @@ weekly to pick up upstream changes.
 
 ## Add an extension
 
-1. Add its repository URL to `repos` in the `Justfile`
-1. Add a `[[params.extensions]]` entry to `hugo.toml`
+1. Add a `[[params.extensions]]` entry (`slug` and `description`) to `hugo.toml`
 1. Add `static/logo/<name>.svg`
 
 [domain]: https://pass-extension.org

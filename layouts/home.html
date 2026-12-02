@@ -5,7 +5,7 @@
     {{ range site.Params.extensions }}
     <dt>
       <img src="{{ relURL "logo" }}/{{ .slug }}.svg" alt="">
-      <a href="{{ relURL .slug }}/">pass {{ .slug }}</a> &middot; <a href="{{ relURL "man" }}/{{ .repo }}/">man</a>
+      <a href="{{ relURL .slug }}/">pass {{ .slug }}</a> &middot; <a href="{{ relURL "man" }}/pass-{{ .slug }}/">man</a>
     </dt>
     <dd>{{ .description }}</dd>
     {{ end }}

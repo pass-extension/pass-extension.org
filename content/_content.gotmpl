@@ -1,12 +1,12 @@
 {{/* Extension pages, built from each README. */}}
 {{ range site.Params.extensions }}
   {{/* ponytail: drop everything above the first "## " (logo, badges, H1); tagline comes from hugo.toml. */}}
-  {{ $md := os.ReadFile (printf ".ext/%s/README.md" .repo) | replaceRE `(?s)\A.*?\n## ` "## " }}
+  {{ $md := os.ReadFile (printf ".ext/pass-%s/README.md" .slug) | replaceRE `(?s)\A.*?\n## ` "## " }}
   {{ $.AddPage (dict
     "path" .slug
     "kind" "section"
     "title" (printf "pass %s" .slug)
-    "params" (dict "description" .description "repo" .url "logo" (printf "logo/%s.svg" .slug))
+    "params" (dict "description" .description "repo" (printf "https://github.com/pass-extension/pass-%s" .slug) "logo" (printf "logo/%s.svg" .slug))
     "content" (dict "mediaType" "text/markdown" "value" $md)
   ) }}
 {{ end }}

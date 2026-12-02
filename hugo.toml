@@ -9,28 +9,18 @@ enableRobotsTXT = true
 
   [[params.extensions]]
     slug = 'import'
-    repo = 'pass-import'
-    url = 'https://github.com/pass-extension/pass-import'
     description = 'Import data from most existing password managers.'
   [[params.extensions]]
     slug = 'otp'
-    repo = 'pass-otp'
-    url = 'https://github.com/pass-extension/pass-otp'
     description = 'Manage one-time-password (OTP) tokens.'
   [[params.extensions]]
     slug = 'tomb'
-    repo = 'pass-tomb'
-    url = 'https://github.com/pass-extension/pass-tomb'
     description = 'Keep the whole tree of passwords encrypted inside a Tomb.'
   [[params.extensions]]
     slug = 'update'
-    repo = 'pass-update'
-    url = 'https://github.com/pass-extension/pass-update'
     description = 'An easy flow for updating passwords.'
   [[params.extensions]]
     slug = 'audit'
-    repo = 'pass-audit'
-    url = 'https://github.com/pass-extension/pass-audit'
     description = 'Audit your password repository.'
 
 [markup.goldmark.renderer]

@@ -2,15 +2,8 @@
 # Copyright (C) 2026 Alexandre Pujol <alexandre@pujol.io>
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-# Source repositories, shallow-cloned into .ext/<name>
-repos := "
-	https://git.zx2c4.com/password-store
-	https://github.com/pass-extension/pass-audit
-	https://github.com/pass-extension/pass-import
-	https://github.com/pass-extension/pass-otp
-	https://github.com/pass-extension/pass-tomb
-	https://github.com/pass-extension/pass-update
-"
+org := "https://github.com/pass-extension"
+slugs := `sed -n "s/^ *slug *= *'\(.*\)'.*/\1/p" hugo.toml | tr '\n' ' '`
 pandoc := "pandoc --to html --shift-heading-level-by=1"
 usage := "
 See https://pass-extension.org for more information."
@@ -35,7 +28,10 @@ serve: man
 fetch:
 	#!/usr/bin/env bash
 	set -euo pipefail
-	repos=({{repos}})
+	repos=(https://git.zx2c4.com/password-store)
+	for slug in {{slugs}}; do
+		repos+=("{{org}}/pass-$slug");
+	done
 	for url in "${repos[@]}"; do
 		dir=".ext/$(basename "$url")"
 		if [[ -e "$dir/.git" ]]; then
@@ -46,17 +42,21 @@ fetch:
 		fi
 	done
 
-# Render the man pages to HTML: pandoc markdown when present, groff otherwise
+# Render every share/man/man1 page to HTML.
 [group('sources')]
 man:
 	#!/usr/bin/env bash
 	set -euo pipefail
-	mkdir -p .man
-	for f in .ext/*/share/man/man1/*.md; do
-		{{pandoc}} --from markdown -o ".man/$(basename "$f" .md).html" "$f"
-	done
-	for f in .ext/pass-otp/pass-otp.1 .ext/password-store/man/pass.1; do
-		{{pandoc}} --from man -o ".man/$(basename "$f" .1).html" "$f"
+	rm -rf .man && mkdir .man
+	for f in .ext/*/share/man/man1/*.* .ext/password-store/man/pass.1; do
+		name="$(basename "${f%.*}")"
+		case "$f" in
+			*.md) {{pandoc}} --from markdown -o ".man/$name.html" "$f" ;;
+			*.1)
+				[[ -e "${f%.*}.md" ]] && continue
+				grep -q '^\.so ' "$f" && continue # alias of another page
+				{{pandoc}} --from man -o ".man/$name.html" "$f" ;;
+		esac
 	done
 
 # Remove all build artifacts and cloned sources
